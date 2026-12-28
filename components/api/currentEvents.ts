@@ -8,7 +8,6 @@ import dayjsCustomParseFormat from 'dayjs/plugin/customParseFormat'
 import type { EventType as CalendarEventType } from '#data/wikiModules/calendar'
 import { EventType } from '#components/indexPage/types'
 import { Calendar } from '#data/wikiModules'
-import { getStartOfToday } from '#components/indexPage/venusEvents'
 import { COMMON_DATE_FORMAT, SOURCE_TIMEZONE } from '#utils/constants'
 
 dayjs.extend(dayjsUtc)
@@ -41,7 +40,7 @@ const CalendarEventTypeMapping: Record<CalendarEventType, EventType> = {
 }
 
 async function getCurrentEvents() {
-    const startOfToday = getStartOfToday()
+    const startOfToday = dayjs().tz(SOURCE_TIMEZONE).startOf('day')
     const allEvents = Object.values(Calendar).reduce((a, b) => [...a, ...b])
     const activeEvents = allEvents
         .filter(

@@ -1,4 +1,4 @@
-import { Button, Flex, Grid, GridCol, SimpleGrid } from '@mantine/core'
+import { Button, Grid, GridCol, SimpleGrid } from '@mantine/core'
 import { getTranslations, unstable_setRequestLocale } from 'next-intl/server'
 import Link from 'next/link'
 
@@ -8,7 +8,6 @@ import VersionInfo from '#components/indexPage/VersionInfo'
 import Paths from '#utils/paths'
 import NoticeTop from '#components/indexPage/NoticeTop'
 import IndexTitle from '#components/indexPage/IndexTitle'
-import RoutineCountdown from '#components/indexPage/RoutineCountdown'
 import { withMessages } from '#utils/withMessages'
 import CurrentGachas from '#components/indexPage/CurrentGachas'
 
@@ -35,24 +34,7 @@ const Home = async ({ params }: { params: Promise<{ locale: string }> }) => {
     return (
         <>
             <NoticeTop />
-            <Flex direction={{ base: 'column', md: 'row' }} gap="sm">
-                <IndexTitle />
-                <RoutineCountdown
-                    title={'VenusLeague'}
-                    eventType="VenusLeague"
-                    bgColor={'#a5adff'}
-                />
-                <RoutineCountdown
-                    title={'VenusBattle'}
-                    eventType="VenusBattle"
-                    bgColor={'#d894fc'}
-                />
-                <RoutineCountdown
-                    title={'UnionBattle'}
-                    eventType="UnionBattle"
-                    bgColor={'#81c275'}
-                />
-            </Flex>
+            <IndexTitle />
             <Grid className="mt-3">
                 <GridCol span={12}>
                     <CurrentGachas />

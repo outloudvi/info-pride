@@ -6,15 +6,6 @@ export type EventItem = {
     link?: string
 }
 
-export type IndexEventItem =
-    | {
-          start: number
-          end: number
-      }
-    | {
-          nextStart: number
-      }
-
 export enum EventType {
     NormalGacha,
     LimitedGacha,
